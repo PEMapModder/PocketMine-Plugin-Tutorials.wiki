@@ -22,4 +22,4 @@ git push -u origin master
 
 Fill in whatever you are required to fill in.
 
-*Now, to continue, go [PHP-Language:-Syntax](here).*
+*Now, to continue, go [here](PHP-Language:-Syntax).*
