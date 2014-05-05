@@ -16,7 +16,7 @@ Now, your repository is completed. You can then create a repository on GitHub. *
 Now every time you update your code, type these in the terminal:
 ```
 git add -A
-git commit -m "A summary of what you have changed, added or removed"
+git commit -m "A short summary of what you have changed, added or removed"
 git push -u origin master
 ```
 
