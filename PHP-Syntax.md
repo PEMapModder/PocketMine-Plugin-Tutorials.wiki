@@ -1,1 +1,105 @@
-# PHP Syntax
+# PHP Basic Syntax
+
+Basically, a PHP script is a file that begins with `<?php`.
+
+However, that file contains nothing. To make it contain something, you must add something in it.
+
+## Adding a Class
+In a PocketMine-MP plugin, you need to define a class in the very first file you create. This is how you create a PHP file with a class:
+
+```php
+<?php
+
+class ClassNameHere{
+}
+```
+
+The class name must be anything here: `A-Z`, `a-z`, `0-9` and `_`. By convention, we connect words in a class name not by underscores (`_`), but using a "Camel" case. For example:
+
+```
+hello => Hello
+hello world => HelloWorld
+hello 123 => Hello123
+hello world - hello kitty => HelloWorld_HelloKitty
+```
+
+Classes names should never start with numbers or underscores. Keep in mind with this.
+
+## Definition of a Class
+First of all, what does the word `class` mean to you? Checking the dictionary, there are multiple definitions. The definition here is `type`.
+
+There are multiple types of data in PHP, including pure numbers i.e. integer (`integer` or `int` in code) and decimal numbers (floating point numbers, `float` or `double`), texts (`string`) (texts of any words and characters, from Japanese characters to French alphabets, from numbers to symbols), booleans (`bool` or `boolean` in code) i.e. `true` and `false`, _resources (ignore this currently), callbacks (ignore this currently), _arrays (`array`) containing multiple items of any data types, null (`null`) that means there is nothing, and finally, objects (`object`).
+
+### Literals
+The basic units of data in PHP are null, booleans, numbers and strings. Other data types are just based on them.
+
+You can get a boolean or null by just typing it literally: `true`, `false` and `null`. Uppercase and lowercase of these three don't matter, but the convention is to leave them in lowercase.
+
+For numbers, you also type them literally, for instance, `12345678`, `1.5327`. You can also use `E` or `e` for large numbers, such as `1.03E+3` for 1030 (`1.30 * 10 ^ (+3) = 1030`). If you want to express numbers in hexadecimal radixes, put `0x` in front, like `0xdeadc0de` and `0xFACEB00C` (LOL). For binary numbers, use `0b`, like `0b1010101092939` and `0b01`. However, note that `0x` and `0b` numbers should at least contain 2 digits (`0b01` not `0b1`).
+
+For strings, you can put the text you want to put literally between quotes (`'` or `"`). Usually we use `"`, since it contains more features. (Look at [here](http://php.net/manual/en/language.types.strings.php) for details about the limitations and advantages of `'`, as well as about HereDoc and NowDoc, if it won't stir up your brain into pieces.) We use **escape** sequences to include some speical characters by the escape sign (backslash `\`), including `\$`, `\"`, `\n` and `\r` for new lines (search about CRLF for the difference), `\t` for tabs, `\v` for vertical tabs, and `\\` of course. You can spread string literals multi-line, but this is discouraged as strange things on tabs sometimes occur.
+
+An array is something that contains multiple items of data. These items can be of any data types, including other arrays. Detailed explanation will be given later.
+
+An object is something like an array. There are many types of objects. Every time you declare a `class`, there is a new type of `object`. A new object can be obtained through `new ClassName()`.
+
+## Back to our class...
+Back to our class, we need to add functions for it in order for some code to be run.
+
+This is how we declare a function inside a class:
+
+```php
+class ClassName{
+    public function functionName(){
+    }
+}
+```
+
+As you notice, the function name has the same rules as for class names. However, in convention, we start function names with lowercase instead of uppercase.
+
+When a `new` instance of an `object` is created, we call it the "construction of the object". If there is such function, the `__construct()` method in the class is called. Examples:
+
+```php
+class ClassName{
+    public function __construct(){
+        echo "Hello world! A new object of class ClassName has been constructed!";
+    }
+}
+```
+
+In the example, `echo` is a keyword that prints text on console. However, in PocketMine-MP, you should use a console() function instead. We will talk about that later.
+
+So, if some code types `new ClassName()` or `new ClassName`, the above text ("Hello world ...") will be printed on console.
+
+## Variables
+Inside a function, this is where we actually get something to be working.
+
+Basically, if we don't have the ability to store data, a program is mostly useless. (not absolutely, but mostly) So how do we store our data in a PHP script?
+
+As you see from the title, we store them in a variable. We are talking about **local variables**, the simplest type of variables, first of all.
+
+Local variables are variables save locally (inside the function only, and the **variable** (not the object or whatever datum) itself destroyed after the function ends. It is really easy to save data into a variable:
+
+```php
+$variableName = "variable content";
+```
+
+Now, in our function, a variable with `$variableName` contains the value of `"variable content"`. As you notice, variable names have the same rules as for function names, except that a `$` 
+
+**Real-life examples!**
+
+Now, we have the materials to make a rice cooker. What happens when we make a rice cooker? Answer: Our table get more heavy.
+
+So we have a class called RiceCooker. Now somebody creates a `new RiceCooker`. Then we put some rice in it and tell it to cook. What will we get from the function `cook($inputRice)`? Answer: We get cooked rice.
+
+```php
+class RiceCooker{
+    public function __construct(){
+        echo "Our table gets more heavy.
+    }
+    public function cook($rice){
+        cook($rice);
+        return $rice;
+    }
+}
+```
