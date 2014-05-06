@@ -171,7 +171,9 @@ Below is a table of operators.
 | `*` | multiplication | multiplts numbers before and after | similar to above |
 | `/` | division | divides the number before with the number after, where a warning is triggered if  divide by 0 | similar to above |
 | `%` | remainder | the remainder of the number before divided by the number after | `5 % 3` |
-| `|` | bitwise OR | the result if the numbers before and after are changed into binary, and at the same digit if either number is 1 the result has that digit as 1, otherwise 0 | `0b0101 | 0b1001` result is `0b1101` |
+| (cannot be shown here, will be shown below) | bitwise OR | the result if the numbers before and after are changed into binary, and at the same digit if either number is 1 the result has that digit as 1, otherwise 0 | `0b0101 (operator) 0b1001` result is `0b1101` |
 | `&` | bitwise AND | the result if the numbers before and after are changed into binary, if at the same digit both numbers has 1 the result has that digit as 1, otherwise 0 | `0b0101 & 0b1101` results in 0b0010 |
 | `~` | bitwise NOT | changes all digits of `1` in the binary form of the number after into `0`, and `0` into `1` | `~0b10011` results in 0b01100 |
+| `!` | boolean NOT | changes true to false ||
+The bitwise OR operator is `|`.
 To be continued...
