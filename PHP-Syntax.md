@@ -84,7 +84,59 @@ Local variables are variables save locally (inside the function only, and the **
 $variableName = "variable content";
 ```
 
-Now, in our function, a variable with `$variableName` contains the value of `"variable content"`. As you notice, variable names have the same rules as for function names, except that a `$` 
+Now, in our function, a variable with `$variableName` contains the value of `"variable content"`. As you notice, variable names have the same rules as for function names, except that a `$` is required at the beginning.
+
+When a object is inside a class, you can call function `myFunction()` of the object class by `$variable->myFunction()`.
+
+However, there are some functions not in classes, including count(), substr(), blah blah. You can find them all at http://php.net/manual/en (so many that I will not explain them one by one.
+
+In normal functions, they have a return value of `null`. However, if you add a line `return $result` ($result can be anything from literals to variables), calling the function is equal to a function.
+
+Example:
+```php
+$a= new MyClass;
+$b = 5;
+$c = $a->myFunction();
+```
+
+You can also pass **parameters** in functions. In `function myFunction($param0, $param1)`, you must call this function with `myFunction($a, $b)`. You can also call them with `myFunction(5, 3)`, where the two parameters must be in the brackets `()` (parentheses) in correct order, separated by commas (`,`). Anything with a value can be put as a parameter, including a variable, a literal and a function call.
+
+Example: (the `.` in the last line in the function is an **operator** that links to string literals together, which can be used like a function call result)
+
+```php
+class MyClass{
+  public function __construct($param){
+    var_dump($param);
+  }
+  public function myFunction($abc, $def){
+    echo $abc;
+    echo "\n";
+    echo $def;
+    echo "\n";
+    return $abc.$def;
+  }
+}
+// hello this line is a comment line
+# this is also a comment line
+# anything after // or # in a line, if these symbols are not in string literals, will be ignored by the PHP engine
+// any code between /* and */ that are not in string literals will have the same (useless) effect as after //, except it can be spread multi line
+$mc = new MyClass(1);
+echo "Constructed a new instance of MyClass\n";
+var_dump($mc->myFunction("ABC", "def"));
+```
+
+The function `var_dump($var)` dumps (prints) a variable's type, content and alike information onto console.
+
+The above code will output this:
+```
+int(1)
+Constructed a new instance of MyClass
+ABC
+def
+string(ABCdef)
+```
+
+Note that, although discouraged to do so, you can put code outside the class as in the above example, which will be run when the file is first loaded.
 
 **Real-life examples!**
 
@@ -95,11 +147,30 @@ So we have a class called RiceCooker. Now somebody creates a `new RiceCooker`. T
 ```php
 class RiceCooker{
     public function __construct(){
-        echo "Our table gets more heavy.
+        echo "Our table gets more heavy.";
     }
     public function cook($rice){
-        cook($rice);
+        $rice = processA($rice);
+        $rice = processB($rice);
         return $rice;
     }
 }
 ```
+
+In fact, the principle of classes is like this.
+
+## Operators
+Operators are like functions. You have already seen an example of operator: `.` (string joiner)
+
+Below is a table of operators.
+| Operator | Name | Description | Example |
+| :---: | :---: | :---- | :---- |
+| `+` | addition | adds two numbers | `1 + 3`, `3 + 4 + 5` |
+| `-` | subtraction | subtracts the number before with the number after | `$a - $b`, `3 - 3` |
+| `*` | multiplication | multiplts numbers before and after | similar to above |
+| `/` | division | divides the number before with the number after, where a warning is triggered if  divide by 0 | similar to above |
+| `%` | remainder | the remainder of the number before divided by the number after | `5 % 3` |
+| `|` | bitwise OR | the result if the numbers before and after are changed into binary, and at the same digit if either number is 1 the result has that digit as 1, otherwise 0 | `0b0101 | 0b1001` result is `0b1101` |
+| `&` | bitwise AND | the result if the numbers before and after are changed into binary, if at the same digit both numbers has 1 the result has that digit as 1, otherwise 0 | `0b0101 & 0b1101` results in 0b0010 |
+| `~` | bitwise NOT | changes all digits of `1` in the binary form of the number after into `0`, and `0` into `1` | `~0b10011` results in 0b01100 |
+To be continued...
