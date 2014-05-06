@@ -166,7 +166,7 @@ Below is a table of operators.
 
 | Operator | Name | Description | Example |
 | :---: | :---: | :----: | :----: |
-| `+` | addition | adds two numbers | `1 + 3`, `3 + 4 + 5` |
+| `+` | addition | adds the numbers (or any values [casted](http://php.net/manual/en/language.type.type-juggling.php) to numbers) before and after | `1 + 3`, `3 + 4 + 5` |
 | `-` | subtraction | subtracts the number before with the number after | `$a - $b`, `3 - 3` |
 | `*` | multiplication | multiplts numbers before and after | similar to above |
 | `/` | division | divides the number before with the number after, where a warning is triggered if  divide by 0 | similar to above |
@@ -174,6 +174,9 @@ Below is a table of operators.
 | (cannot be shown here, will be shown below) | bitwise OR | the result if the numbers before and after are changed into binary, and at the same digit if either number is 1 the result has that digit as 1, otherwise 0 | `0b0101 (operator) 0b1001` result is `0b1101` |
 | `&` | bitwise AND | the result if the numbers before and after are changed into binary, if at the same digit both numbers has 1 the result has that digit as 1, otherwise 0 | `0b0101 & 0b1101` results in 0b0010 |
 | `~` | bitwise NOT | changes all digits of `1` in the binary form of the number after into `0`, and `0` into `1` | `~0b10011` results in 0b01100 |
-| `!` | boolean NOT | changes true to false ||
+| `!` | boolean NOT | changes true to false, or the opposite | `!true` results in false |
+| `==` and `!=`; `===` and `!==` | equal and not equal; identical and not identical | see http://php.net for difference | `false == 0` is true, `false === 0` is false |
+| `or` and `and` | boolean OR and boolean AND | whether the values before and after, when casted to 
+
 The bitwise OR operator is `|`.
 To be continued...
