@@ -163,6 +163,7 @@ In fact, the principle of classes is like this.
 Operators are like functions. You have already seen an example of operator: `.` (string joiner)
 
 Below is a table of operators.
+
 | Operator | Name | Description | Example |
 | :---: | :---: | :----: | :----: |
 | `+` | addition | adds two numbers | `1 + 3`, `3 + 4 + 5` |
