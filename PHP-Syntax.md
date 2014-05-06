@@ -164,7 +164,7 @@ Operators are like functions. You have already seen an example of operator: `.` 
 
 Below is a table of operators.
 | Operator | Name | Description | Example |
-| :---: | :---: | :---- | :---- |
+| :---: | :---: | :----: | :----: |
 | `+` | addition | adds two numbers | `1 + 3`, `3 + 4 + 5` |
 | `-` | subtraction | subtracts the number before with the number after | `$a - $b`, `3 - 3` |
 | `*` | multiplication | multiplts numbers before and after | similar to above |
