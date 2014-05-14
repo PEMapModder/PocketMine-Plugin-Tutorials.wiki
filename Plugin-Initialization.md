@@ -37,3 +37,4 @@ Now let me explain the properties one by one.
 * `author`, obviously, is your own name. If there are multiple authors, you can replace this line by `authors: [PEMapModder, iJoshuaHD] where the names are separated by commas `, ` in the square brackets.
 * `version` is your custom plugin version name. It can be anything, string or number.
 * `api` is the API version. The current API version (which this tutorial is up to) is `1.0.0`. The API name(s) must be in an array. If there are mutliple API versions, just put `[1.0.0, 1.0.1]`.
+* `load` is the time for the plugin to load. Case-insensitively, you can put `POSTWORLD` or `STARTUP` for that. Unless necessary, my suggestion is `POSTWORLD`.
