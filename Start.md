@@ -1,0 +1,32 @@
+Starting your plugin project
+===
+# First of all
+It is a curious fact that my school subjects' first chapters are always "What is geography", "Introducing biology", "Definition of economics", blah blah blah, as if we don't know what we are studying, and I always fall asleep on those lessons. However, I believe that some readers of this tutorial only know that plugins are to add functions to a PocketMine server and nothing else. Therefore, it seems that there is the need to explain what a plugin is.
+
+In simple words, a plugin is a file of compiled PHP code. We will talk about how to create a testable plugin later, but first of all, a plugin contains the following:
+
+* plugin description in a file called plugin.yml
+* core code in PHP language that is run by the server
+
+# Preparing your working environment
+Now we have finished the appetizers (sorry if it is the opposite function :P) we should start preparing our plugin.
+
+First, all code need to be tested in case of any careless mistakes. To test it, you must get a PocketMine-MP server running on your device. If you don't know how to do that, learn it yourself because it is pretty basic. (don't be discouraged if you don't) In order to make the tutorial simple, I assume that your PocketMine-MP is installed at a folder called /PocketMine/
+
+Now, the next thing you need is a way to run your plugin. I advise you to use DevTools, an official plugin by the PocketMine team, since it is the most convenient. If you don't know how to install it, read it on the internet.
+
+The next step is to create your plugin. Just like how you installed a plugin, you need to create an empty folder at /PocketMine/plugins/ with any names you like. This name really doesn't affect the plugin at all. For example in this plugin, our folder is /PocketMine/plugins/MyEgPlugin. For the sake of simplicity, we will call it `plugin/` like `plugin/plugin.yml for example.
+
+The next thing we have to do is to write the code for the plugin. But before that happens, you have to write a computer-readable description about the plugin first so that the server knows what your plugin is, what it needs, when should it be loaded, who wrote it, etc. We do this at a file called `plugin/plugin.yml`.
+
+The file plugin.yml is in the form of YAML. If you own a server, you should know how to edit YAML files from other plugins. However, different from that, you don't need to put the `---` at the beginning.
+
+Anyway, a YAML file is like a list. Each line contains the name and value of one description item. For plugin.yml, it must contain the following (the word in the first `code box` in a line is the name of the item):
+* `name` of the plugin. A good name always contains only A-Z, a-z, 0-9, hyphen `-` and underscore `_`.
+* `version` of the plugin. It is common to name versions via numbers with dots, the first number standing for the major version, the second one for the minor version. We can look at this later.
+* supported `api` version of the plugin. The current version is 1.0.0 but since it should support multiple versions (or expected to), include it in an array (`[1.0.0]`)
+* `load` order of the plugin. It can be either `POSTWORLD` or `STARTUP`. Unless necessary, my advice is to use `POSTWORLD`, which is executed later.
+* `main` class of the plugin. What is a class? I'll answer that later. Leave this alone first.
+* There are some other optional, but not necessary items, including:
+ * `prefix`: I don't think you like using this anyways. You don't need to use this.
+ * `author` or `authors`: Your name or your names. If there are multiple authors, use the array form (`[]`)
