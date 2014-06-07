@@ -30,3 +30,20 @@ Anyway, a YAML file is like a list. Each line contains the name and value of one
 * There are some other optional, but not necessary items, including:
  * `prefix`: I don't think you like using this anyways. You don't need to use this.
  * `author` or `authors`: Your name or your names. If there are multiple authors, use the array form (`[]`)
+
+## Real code now
+Now finally we arrive at the core PHP code. First you need to think of your plugin's _namespace_.
+
+A namespace (plus your class names) is the unique identifier of your code. Usually, a namespace is your name plus your plugin name. Namespaces are like a file system. Different parts of it are separated by a backslash. For example, my name is PEMapModder and I'm making a plugin called ExamplePlugin. Then the namespace will be pemapmodder\ exampleplugin.
+
+Note that namespaces are case-insensitive. For example, pemapmodder and PEMapModder are the same. Also, namespaces starting with Mojang, minecraft or PocketMine (case-insensitive) are not allowed. They'll be refused by the server.
+
+Now, create folder `/src/`. Then create folders according to your namespace. For example, pemapmodder\exampleplugin should create folders to `/src/pemapmodder/exampleplugin`.
+
+Now it comes to your main file of code. You should think of your class name of the main class. Since it is inside your namespace, you don't need to worry about duplications, as long as your namespace is not duplication.
+
+Now we finally come to the real code! But before starting your code, you need a text editor to edit your code. Look [here](IDEs) for good text editors (or IDEs, integrated development environments).
+
+For what code to write inside the main class, read [this](Initialization%20of%20code).
+
+**Note: Classes and namespaces must be named according to the general code naming rule: it must only contain A-Z, a-z and 0-9 as well as underscores. By convention, class names start with upper case with new words started by upper case letters and without underscores, and namespaces are totally lower case without underscores at all. Look at other people's way of naming namespaces and classes for example.**
