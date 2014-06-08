@@ -4,9 +4,13 @@ Starting your plugin project
 It is a curious fact that my school subjects' first chapters are always "What is geography", "Introducing biology", "Definition of economics", blah blah blah, as if we don't know what we are studying, and I always fall asleep on those lessons. However, I believe that some readers of this tutorial only know that plugins are to add functions to a PocketMine server and nothing else. Therefore, it seems that there is the need to explain what a plugin is.
 
 In simple words, a plugin is a file of compiled PHP code. We will talk about how to create a testable plugin later, but first of all, a plugin contains the following:
-
 * plugin description in a file called plugin.yml
 * core code in PHP language that is run by the server
+
+A plugin basically includes these features:
+* Do something when a player runs a command using `/command arguments`
+* Do something when an event occurs. An event means something happens or someone does something, such as a player moves, the server stops, a player quits the game, etc.
+* Do something for a scheduled interval of time.
 
 # Preparing your working environment
 Now we have finished the appetizers (sorry if it is the opposite function :P) we should start preparing our plugin.
