@@ -5,14 +5,14 @@ I might not be going to explain the code line by line. You can test or read offi
 
 The keyboard keys in this tutorial is about Windows.
 
-In this example, we assume the plugin main class was set to `your\namespace\Main`.
+In this example, we assume the plugin main class was set to `your\name\space\Main`.
 
 First, the main class file of each plugin starts like this:
 
 ```php
 <?php
 
-namespace your\namespace;
+namespace your\namspace;
 
 use pocketmine\plugin\PluginBase;
 
@@ -45,12 +45,12 @@ We have commands `/burn` and `/gift`. Look at the following and see if you under
 ```yaml
 commands:
   burn:
-    description: Burn a player
-    usage: /burn <player> [seconds = 30]
-    aliases: [fire, smite]
+	description: Burn a player
+	usage: /burn <player> [seconds = 30]
+	aliases: [fire, smite]
   gift:
-    description: Give 64 diamonds to a player
-    aliases: [diamond, diamonds]
+	description: Give 64 diamonds to a player
+	aliases: [diamond, diamonds]
 ```
 
 This outline clearly explains the functions and properties of the commands. In fact, this outline is the description you need to put in `plugin.yml`.
@@ -60,8 +60,41 @@ Now, to execute the commands.
 The function to run the command is at the main class. First you have to define a function called onCommand.
 
 ```php
-...
+# ...
 class Main extends PluginBase{
-    public function onCommand(CommandSender $sender, 
+	public function onCommand(CommandSender $sender, Command $command, $label, array $args){
+	}
 }
 ```
+
+`CommandSender` and `Command` are called "class type hints". Since they are classes, you must do the `use` by adding this to the beginning, around the `use` of PluginBase:
+
+```php
+# ...
+use pocketmine\command\Command;
+use pocketmine\command\CommandSender;
+```
+
+Where can you find these paths, though? We find it by searching the PocketMine source code. There is a file called Command.php, and it is located at `src/pocketmine/command/Command.php`. This is the same principle as how you created the file. Do the same for CommandSender. As for `array`, it is a natural data type in PHP. Therefore, we do not need to `use` it.
+
+Now, we _really_ come to the actual running code.
+
+First, inside the curly spaces (after the onCommand() declaration above), add a line.
+
+```php
+		$commandName = $command->getName();
+```
+
+Each line in PHP that does something is called a _statement_. There are multiple types of statements, including _assignments_, _variable setter_, _function calling_. There are other types, but these three are the most important ones. All statements end with the symbol `;` (semicolon). If you forget it, the code will crash.
+
+This line _sets_ a variable called `$commandName`. Variables should be named with the same convention as that of class names, but with lower case in the first alphabet. Also, it must start with `$`. A variable is something that stores a _value_. The value can be anything including nothing. (This is no joke. You will understand the difference later.) When you _set_ a variable, you have to put **one** equal sign `=` at the middle, the variable name at the left and the _value_ at the right.
+
+The _value_ can have many things. Examples:
+* Other variables
+* A [literal](Syntax%20stubs#literals)
+* Result from an [operator expression](Syntax%20stubs#Operators)
+* Result of a function (explained later on).
+
+The value of a variable can be resolved by directly putting the variable name into the code.
+
+###### To save space, I will put the explanation at the comments inside the code. **Please remember that you do NOT need to copy the comments too**.
