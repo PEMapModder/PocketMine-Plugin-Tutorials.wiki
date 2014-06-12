@@ -89,12 +89,20 @@ Each line in PHP that does something is called a _statement_. There are multiple
 
 This line _sets_ a variable called `$commandName`. Variables should be named with the same convention as that of class names, but with lower case in the first alphabet. Also, it must start with `$`. A variable is something that stores a _value_. The value can be anything including nothing. (This is no joke. You will understand the difference later.) When you _set_ a variable, you have to put **one** equal sign `=` at the middle, the variable name at the left and the _value_ at the right.
 
-The _value_ can have many things. Examples:
+The _value_ can be many things. Examples:
 * Other variables
-* A [literal](Syntax%20stubs#literals)
+* A [literal](Syntax%20stubs#literals) or a constant
 * Result from an [operator expression](Syntax%20stubs#Operators)
-* Result of a function (explained later on).
+* Result of a function (explained later on this page).
 
 The value of a variable can be resolved by directly putting the variable name into the code.
+
+Now, about `$command->getName()`.
+
+In PHP, there is only one variable that is defined by default and you cannot assign another value to it. It is `$this`. `$this`, as its name tells, is yourself. In PHP, it means _this class_. Then how did `$command` come about?
+
+`$command`, if you search carefully, is defined at the function declaration (`Command $command`). You can in fact change $command to anything, as long as it does not have the same name as another variable. These variables defined at the function declaration are called _parameters_. A parameter (a.k.a. argument) is defined by the code that calls your function. In this case, these parameters are defined at the PocketMine API, which you do not need to look at (because I already looked at it for you and it is not necessary for you to look at that; just read this). The PocketMine API passes four variables of command sender, command, command label and arguments (command arguments, which the command sender inputed) into your function. The PHP engine would remember the sequence of the four variables. So if you, instead of `$sender, $command` you write `$command, $sender`, the command sender value will be stored into $command and the command value will be stored into $sender. Since we are coding not playing hide-and-seek, do **not** try to trick others by putting strange variable names, because you **will surely** be the first one tricked.
+
+As I had said, `$command` is an object (instance) of `Command`. Therefore, open Command.php and view the functions inside by searching `public function `. The name of a command can be obtained by the getName() function, so we will use `$command->getName()`.
 
 ###### To save space, I will put the explanation at the comments inside the code. **Please remember that you do NOT need to copy the comments too**.
