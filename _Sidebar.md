@@ -13,3 +13,5 @@
  * Syntax language (Syntax%20language)
 * General coding-related
  * Best methods to do different things (Best%20methods%20to%20do%20different%20things)
+
+#### Teachers' note: Add the square braces `[]` around the text if that page has been created in order to activate the hyperlink.
