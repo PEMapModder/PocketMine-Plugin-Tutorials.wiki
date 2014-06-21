@@ -32,7 +32,7 @@ Anyway, a YAML file is like a list. Each line contains the name and value of one
 * `load` order of the plugin. It can be either `POSTWORLD` or `STARTUP`. Unless necessary, my advice is to use `POSTWORLD`, which is executed later.
 * `main` class of the plugin. What is a class? I'll answer that later. Leave this alone first.
 * There are some other optional, but not necessary items, including:
- * `prefix`: I don't think you like using this anyways. You don't need to use this.
+ * `prefix`: By default messages to console are prefixed by your plugin name. This field can be used to set an independent prefix.
  * `author` or `authors`: Your name or your names. If there are multiple authors, use the array form (`[]`)
 
 ## Real code now
