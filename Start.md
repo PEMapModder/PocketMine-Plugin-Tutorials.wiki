@@ -28,23 +28,34 @@ The file plugin.yml is in the form of YAML. If you own a server, you should know
 Anyway, a YAML file is like a list. Each line contains the name and value of one description item. For plugin.yml, it must contain the following (the word in the first `code box` in a line is the name of the item):
 * `name` of the plugin. A good name always contains only A-Z, a-z, 0-9, hyphen `-` and underscore `_`.
 * `version` of the plugin. It is common to name versions via numbers with dots, the first number standing for the major version, the second one for the minor version. We can look at this later.
-* supported `api` version of the plugin. The current version is 1.0.0 but since it should support multiple versions (or expected to), include it in an array (`[1.0.0]`)
-* `load` order of the plugin. It can be either `POSTWORLD` or `STARTUP`. Unless necessary, my advice is to use `POSTWORLD`, which is executed later.
+* supported `api` version of the plugin. The latest version is `1.1.0`, but you should write the minimum API level you need here, so put `[1.0.0]`.
+* `load` order of the plugin. It can be either `POSTWORLD` or `STARTUP`. Unless necessary, my advice is to use `POSTWORLD`, which is executed later. If you omit this line, it will become the default (`POSTWORLD`).
 * `main` class of the plugin. What is a class? I'll answer that later. Leave this alone first.
 * There are some other optional, but not necessary items, including:
  * `prefix`: By default messages to console are prefixed by your plugin name. This field can be used to set an independent prefix.
  * `author` or `authors`: Your name or your names. If there are multiple authors, use the array form (`[]`)
+ 
+And so this is our example plugin's `plugin.yml`:
+
+```php
+name: ExamplePlugin
+version: 1.0.0
+api: [1.0.0]
+l
+author: PEMapModder
+
+```
 
 ## Real code now
 Now finally we arrive at the core PHP code. First you need to think of your plugin's _namespace_.
 
-A namespace (plus your class names) is the unique identifier of your code. Usually, a namespace is your name plus your plugin name. Namespaces are like a file system. Different parts of it are separated by a backslash. For example, my name is PEMapModder and I'm making a plugin called ExamplePlugin. Then the namespace will be pemapmodder\ exampleplugin.
+A namespace (plus your class names) is the unique identifier of your code. Usually, a namespace is your name plus your plugin name. Namespaces are like a file system. Different parts of it are separated by a backslash. For example, my name is PEMapModder and I'm making a plugin called ExamplePlugin. Then the namespace will be pemapmodder\exampleplugin.
 
-Note that namespaces are case-insensitive. For example, pemapmodder and PEMapModder are the same. Also, namespaces starting with Mojang, minecraft or PocketMine (case-insensitive) are not allowed. They'll be refused by the server.
+Note that namespaces are case-insensitive. For example, pemapmodder and PEMapModder are the same. Also, namespaces starting with mojang, minecraft or pocketmine (case-insensitive) are not allowed. They'll not be loaded.
 
-Now, create folder `/src/`. Then create folders according to your namespace. For example, pemapmodder\exampleplugin should create folders to `/src/pemapmodder/exampleplugin`.
+Now, create folder `/src/`. Then create folders according to your namespace. For example, `pemapmodder\exampleplugin` should create folders to `/src/pemapmodder/exampleplugin`.
 
-Now it comes to your main file of code. You should think of your class name of the main class. Since it is inside your namespace, you don't need to worry about duplications, as long as your namespace is not duplication.
+Now it comes to your main file of code. You should think of your class name of the main class. Since it has a namespace, you don't need to worry about duplications, as long as your namespace is not duplication.
 
 Now we finally come to the real code! But before starting your code, you need a text editor to edit your code. Look [here](IDEs) for good text editors (or IDEs, integrated development environments).
 

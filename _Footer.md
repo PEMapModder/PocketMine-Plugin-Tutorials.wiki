@@ -1,3 +1,3 @@
-Learning PocketMine Development / PocketMine Plugin Tutorials
+PocketMine Plugin Tutorials wiki
 
-Copyright © 2014 Learning-PocketMine-Development
+Copyright © 2014 PEMapModder and Learning-PocketMine-Development
