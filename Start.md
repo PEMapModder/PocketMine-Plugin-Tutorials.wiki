@@ -41,10 +41,11 @@ And so this is our example plugin's `plugin.yml`:
 name: ExamplePlugin
 version: 1.0.0
 api: [1.0.0]
-l
+main: your\name\space\MainClass
 author: PEMapModder
-
 ```
+
+The `main` line will be explained below.
 
 ## Real code now
 Now finally we arrive at the core PHP code. First you need to think of your plugin's _namespace_.
