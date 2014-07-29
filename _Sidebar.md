@@ -14,3 +14,4 @@
 * General coding-related
  * [Best methods to do different things](Best%20methods%20to%20do%20different%20things)
  * [How to organize code to help yourself](Code%20organization)
+ * [Debugging cheatsheet](Debugging%20cheatsheet)
