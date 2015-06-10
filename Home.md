@@ -26,3 +26,10 @@ $player->sendMessage("Hello world!");
 The above line means to `sendMessage` (send a message) to a player `$player` (we will look into variables later), with a message `Hello world!`.
 
 So you can see, as long as you don't have phobia to monospace (the font type usually used for coding, which is also the font type used on PocketMine consoles), coding can actually be very easy and a lot of fun. It is just like working with redstone in Minecraft; you can make a simple lever-to-open-door setup, while you can also make a complicated Minecraft "calculator" or mob arenas. The only difference is that we don't have that much graphics, but words and symbols instead, in coding. However, obviously coding is much more powerful. :grinning:
+
+The PHP official documentation said somewhere,
+
+> ... is _very dangerous_ because it allows execution of arbitrary PHP code. 
+
+Being able to write and execute code brings you to the top of the world. After finally finishing a piece of software after a long time of trial and error, it would feel like you have flown through the stars, and now you are there, actualizing your dream. Are you ready for that?
+
