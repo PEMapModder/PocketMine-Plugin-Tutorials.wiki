@@ -17,7 +17,7 @@ Introduction to Coding
 ===
 So let me explain what coding is. What comes up into your mind when I talk about "coding"? A programmer with a computer showing a black screen like that of a PocketMine console? A lot of meaningless characters and symbols?
 
-Let's get the correct idea for "coding", at least in terms of PocketMine plugins. Here, we are going to write PHP code, which is a language fairly easy to leaen. **Coding is a very logical and human-readable process.** For evidence, let's take a look at this example line of code:
+Let's get the correct idea for "coding", at least in terms of PocketMine plugins. Here, we are going to write PHP code, which is a language fairly easy to learn. **Coding is a very logical and human-readable process.** For evidence, let's take a look at this example line of code:
 
 ```php
 $player->sendMessage("Hello world!");
