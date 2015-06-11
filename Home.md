@@ -65,4 +65,45 @@ First PHP File
 ===
 Steady, calm down. It's not that scary.
 
+Now, create the following directories:
+
+```
+/plugins/MyPlugin/src/
+/plugins/MyPlugin/src/yourname/
+/plugins/MyPlugin/src/yourname/myplugin/
+```
+
+Now, create an empty file at `/plugins/MyPlugin/src/yourname/myplugin/`, called `MyPlugin.php`. Found it familiar? Yes, it is the `main: ` attribute in the `plugin.yml` mentioned above. Now let's talk about what all these mean.
+
+In order to organize code better, PHP allows us to group our code using **classes**. The real concept of classes is fairly complicated, but for the moment, just assume it as the way to group code together.
+
+The name of a class can be the combination of {`A-Z` `a-z` `0-9` `_`}, but it **must not** start with a number. It is the common practice of many developers that classes be named using the "camel hump" style, and the first character is always capital, like this:
+
+```
+Written in English => class name
+Hello world => HelloWorld
+my plugin => MyPlugin
+My first PM plugin => MyFirstPMPlugin
+Anti 3P => Anti3P
+500 internal server error => _500InternalServerError or InternalServerError500
+```
+
+There is no strict rule about this, but if you name your class like `my_plugin`, people may not realize that it is a class. This confuses people when they are trying to help you.
+
+Back to our plugin, we are going to name our main class something that describes it. So what is the best name? The plugin name, of course. The best thing about it is that it is unique. Each server run (technical term: _PHP runtime_) only loads one class with the same name. Having a unique class name is therefore important.
+
+Hold on. **This is a lie.** What is that thing before the main class name?
+
+It is called _namespace_. Starting in PHP 5.3.0, it is possible to group class names using namespaces.
+
+The whole thing about namespaces and classes is like a filesystem. Namespaces are directories, and classes are files. In the same directory there cannot be two files or directories with the same name. However, if you put the files at different directories, there will be no conflict as long as you tell people which directory you are getting the file from. Vice versa for namespaces. Therefore, I was lying. A point to note is that the directory separator for files is `/` (fine, I know it is `/` or `\` in Windows), but in PHP, the parts in namespaces are **always** separated by `\`, regardless of the operating system.
+
+And the fact is, not only is it _like_ a filesystem, but it is also _based on_ a filesystem. You **must** put your PHP files in the correct path according to its full name (a.k.a. fully qualified name, i.e. namespace `\` class name), with the namespace separator (`\`) changed to the directory separator, **inside the source (`src`) folder**. For example:
+
+```
+yourplugin\myplugin\MyPlugin => src/yourplugin/myplugin/MyPlugin.php
+```
+
+In the next section, we are going to fill the contents of `MyPlugin.php`.
+
 > unfinished page
