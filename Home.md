@@ -6,6 +6,8 @@ Introduction
 ===
 This tutorial, unlike some other tutorials, goes on a test-then-explain basis. Because understand everything about PocketMine plugins require a deep knowledge in coding, this tutorial attempts to explain everything and make everything sensible, but sometimes I'll simply say `Put it into your code, I won't explain`. At these points, it would be because you don't have enough foundation knowledge. I'll explain once you have enough knowledge to understand.
 
+Another characteristic of this tutorial is that it encourages critical thinking. When you learn about something new, you are encouraged to think of questions about it, or to challenge my accuracy by finding out possible contradictions. Thinking if these questions can help you learn and clear your mind. In the short term, it strengthens your memory and helps build a stronger framework. In the long term, it trains your thinking skills, and critical thinking is actually quite useful in real life.
+
 Requirements
 ===
 This tutorial is written for "general public", which means that it is expected to be read by everyone. However, there are some very basic things that you need to understand:
@@ -105,5 +107,54 @@ yourplugin\myplugin\MyPlugin => src/yourplugin/myplugin/MyPlugin.php
 ```
 
 In the next section, we are going to fill the contents of `MyPlugin.php`.
+
+Your First Class
+===
+The complete concept of a `class` is a fairly abstract and sophisticated idea, so we are assuming it as a group of code; and as mentioned above, within one file.
+
+Now let's copy all these into your first class:
+
+```php
+<?php
+namespace yourname\myplugin;
+use pocketmine\plugin\PluginBase;
+class MyPlugin extends PluginBase{
+}
+```
+
+Let's see how clever you are. Try guessing the meaning of each line and each word. Any idea?
+
+### `<?php`
+This is the prefix for _every_ PHP file. This identifies that this file is a PHP script. It **must** be the first line of every PHP file. This is the rule; just remember it because it means nothing else in PocketMine PHP files.
+
+### `namespace` statement
+Yes, this is the namespace of the class. It's obvious. This line tells that all the things in the file are going to be in the specified namespace.
+
+Don't forget the trailing (at the end) `;` (semicolon). The semicolon is one of the most frequently seen symbols in PHP. It marks the end of a statement. Without the semicolon, PHP will think that the next line belongs to the same statement as well.
+
+Now close your eyes and think of any questions.
+
+The question I'm expecting you to ask is:
+
+> What is the meaning of having new lines if they are separated by semicolons?
+
+The answer is simple. No meaning.
+
+Most programmers, in order to make the code neater, put different statements on different lines. For example, one line to teleport the player, then another line to send a message to a player. It would look messy if you do a bunch of things on the same line, because this is coding, not story writing.
+
+There is another reason. Well maybe it's not a reason; it's a result. It is the question of the hen and the egg (which came first?). But it's a reason for **you** to separate chide into lines. When coding, it's almost impossible to avoid making errors. When an error happened, PHP would tell you which line the error comes from. But it won't tell you which statement. Therefore, you have to separate code into different lines.
+
+To summarize, the format of a namespace declaration is:
+
+```php
+namespace your\name\space\here;
+```
+
+### `use` statements
+Remember when I talked about the importance of namespaces? There is a question that you should have asked.
+
+> Why can't we use something else like `_` instead of the annoying nonstandard `\` and all those namespace declarations?
+
+It is because of the `use` statements. With the `use` statements added in PHP 5.3, it is possible to abbreviate a long full class name (such as `yourname\myplugin\MyPlugin`) into its short class name: `MyPlugin`.
 
 > unfinished page
