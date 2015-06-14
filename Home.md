@@ -1,4 +1,4 @@
-### Welcome to PEMapModder's PocketMine Plugin Tutorials - Wiki.
+#### Welcome to PEMapModder's PocketMine Plugin Tutorials - Wiki.
 
 > This is a place for public contribution. Everyone can edit this wiki, but please keep in mind while editing that the wiki should be purely informative and neutral.
 
@@ -6,7 +6,7 @@ Introduction
 ===
 This tutorial, unlike some other tutorials, goes on a test-then-explain basis. Because understand everything about PocketMine plugins require a deep knowledge in coding, this tutorial attempts to explain everything and make everything sensible, but sometimes I'll simply say `Put it into your code, I won't explain`. At these points, it would be because you don't have enough foundation knowledge. I'll explain once you have enough knowledge to understand.
 
-Another characteristic of this tutorial is that it encourages critical thinking. When you learn about something new, you are encouraged to think of questions about it, or to challenge my accuracy by finding out possible contradictions. Thinking if these questions can help you learn and clear your mind. In the short term, it strengthens your memory and helps build a stronger framework. In the long term, it trains your thinking skills, and critical thinking is actually quite useful in real life.
+Another characteristic of this tutorial is that it encourages critical thinking. When you learn about something new, you are encouraged to think of questions about it, or to challenge the tutorial's accuracy by finding out possible contradictions. Thinking about these questions can help you learn and clear your mind. In the short term, it strengthens your memory and helps build a stronger framework. In the long term, it trains your thinking skills, and critical thinking is actually quite useful in real life.
 
 Requirements
 ===
@@ -142,7 +142,7 @@ The answer is simple. No meaning.
 
 Most programmers, in order to make the code neater, put different statements on different lines. For example, one line to teleport the player, then another line to send a message to a player. It would look messy if you do a bunch of things on the same line, because this is coding, not story writing.
 
-There is another reason. Well maybe it's not a reason; it's a result. It is the question of the hen and the egg (which came first?). But it's a reason for **you** to separate chide into lines. When coding, it's almost impossible to avoid making errors. When an error happened, PHP would tell you which line the error comes from. But it won't tell you which statement. Therefore, you have to separate code into different lines.
+There is another reason. Well maybe it's not a reason; it's a result. It is the question of the hen and the egg (which came first?). But it's a reason for **you** to separate code into lines. When coding, it's almost impossible to avoid making errors. When an error happened, PHP would tell you which line the error comes from. But it won't tell you which statement. Therefore, you have to separate code into different lines.
 
 To summarize, the format of a namespace declaration is:
 
@@ -150,11 +150,61 @@ To summarize, the format of a namespace declaration is:
 namespace your\name\space\here;
 ```
 
+Note that namespace declarations must be the first line of code (`<?php` isn't code). There are exceptions, but again, you don't need to learn about that for making standard PocketMine plugins. (There is another way, but PocketMine Forums does not accept plugins to do that)
+
 ### `use` statements
 Remember when I talked about the importance of namespaces? There is a question that you should have asked.
 
 > Why can't we use something else like `_` instead of the annoying nonstandard `\` and all those namespace declarations?
 
-It is because of the `use` statements. With the `use` statements added in PHP 5.3, it is possible to abbreviate a long full class name (such as `yourname\myplugin\MyPlugin`) into its short class name: `MyPlugin`.
+It is because of the `use` statements. With the `use` statements added in PHP 5.3, it is possible to abbreviate a long full class name (such as `yourname\myplugin\MyPlugin`) into its short class name: `MyPlugin`. So the format is:
+
+```php
+use the\long\name\space\ClassName;
+```
+
+And in the code below, you can just say `ClassName` instead of the long full name.
+
+So did you notice how the `use` statement  was used in the above example?
+
+```php
+use pocketmine\plugin\PluginBase;
+```
+
+And in the code below, we could write `PluginBase` directly, instead of the full name `pocketmine\plugin\PluginBase`.
+
+If the class you want to use is in the same namespace as your current code, you don't need to `use` it.
+
+Note that if you don't want to use `use` but want to type a full path, and that you are in a namespace, you need to put a `\` before the full name, or else PHP will think that the class you are using is in your namespace.
+
+Also, use statements MUST be directly below the namespace declaration, and above any other code.
+
+### class declaration
+As I have previously mentioned, code is grouped using classes. To start our actual code, we have to declare our first class.
+
+```php
+class YourClassName{
+}
+```
+
+As you can guess, the `{}` (curly braces) is used to contain the code of the class. So our main class should be declared as:
+
+```php
+class MyPlugin{
+}
+```
+
+_Wait_, don't be too excited. Look again. The code in the above example has something else: `extends PluginBase`. What is it?
+
+For the `main` class of your plugin, you **must** make it extend the `pocketmine\plugin\PluginBase` class. What does "extend" mean? You will understand later; right now it is far too early to learn.
+
+To avoid having to type the full class name, which makes the code look messy, we have `use`ed it in the line above.
+
+===
+Now, we have finished our first PHP class. Actually, this IS a plugin that can be loaded. In the next chapter, we are going to see your plugin being loaded.
+
+Running the plugin (Finally!)
+===
+As I have recommended, create the plugin at the place where
 
 > unfinished page
