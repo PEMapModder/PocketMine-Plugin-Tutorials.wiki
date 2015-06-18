@@ -212,6 +212,8 @@ Now, you might be asking _Why do I need this "DevTools" plugin?_. This is becaus
 You will need to install the plugin to this directory:
 `/plugins`  
 
-Good, have you done that? Now, save all of the files using your current IDE, and run your server. **If your server is currently already running, please stop the server and relaunch.** It should show up as:
-(http://s7.postimg.org/ersce4qhn/image.jpg)
+Good, have you done that? Now, save all of the files using your current IDE, and run your server. **If your server is currently already running, please stop the server and relaunch.** 
+It should show up as:
+![alt text](http://s7.postimg.org/ersce4qhn/image.jpg)
+
 > unfinished page
