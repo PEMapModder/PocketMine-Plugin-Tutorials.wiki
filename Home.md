@@ -205,6 +205,6 @@ Now, we have finished our first PHP class. Actually, this IS a plugin that can b
 
 Running the plugin (Finally!)
 ===
-As I have recommended, create the plugin at the place where
+As I have recommended, create the plugin at the place where all of your plugins are run at (/plugins). Good, have you done that? Now, download the plugin **DevTools**, which is available [here](http://forums.pocketmine.net/plugins/devtools.515/download?version=1757).
 
 > unfinished page
