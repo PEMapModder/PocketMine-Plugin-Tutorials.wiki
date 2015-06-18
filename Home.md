@@ -205,6 +205,13 @@ Now, we have finished our first PHP class. Actually, this IS a plugin that can b
 
 Running the plugin (Finally!)
 ===
-As I have recommended, create the plugin at the place where all of your plugins are run at (/plugins). Good, have you done that? Now, download the plugin **DevTools**, which is available [here](http://forums.pocketmine.net/plugins/devtools.515/download?version=1757).
+As I have recommended, create the plugin at the place where all of your plugins are run at (/plugins). Good, have you done that? Now, download the plugin **DevTools**, which is available [here](http://forums.pocketmine.net/plugins/devtools.515/download?version=1757).  
 
+Now, you might be asking _Why do I need this "DevTools" plugin?_. This is because DevTools is able to compile your current plugin/code into a .PHAR file, which is basically a plugin file for PocketMine. It also will run your code right now in a raw format, without compilation.  
+
+You will need to install the plugin to this directory:
+`/plugins`  
+
+Good, have you done that? Now, save all of the files using your current IDE, and run your server. **If your server is currently already running, please stop the server and relaunch.** It should show up as:
+(http://s7.postimg.org/ersce4qhn/image.jpg)
 > unfinished page
