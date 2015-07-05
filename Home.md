@@ -1,5 +1,8 @@
 #### Welcome to PEMapModder's PocketMine Plugin Tutorials - Wiki.
 
+Volume 1
+===
+
 > This is a place for public contribution. Everyone can edit this wiki, but please keep in mind while editing that the wiki should be purely informative and neutral.
 
 Introduction
@@ -216,4 +219,8 @@ Good, have you done that? Now, save all of the files using your current IDE (_In
 It should show up as:
 ![alt text](http://s7.postimg.org/ersce4qhn/image.jpg)  
 
-> unfinished page
+Trouble loading your plugin? Ask a human on [Freenode IRC channel #pocketmine](https://kiwiirc.com/client/irc.freenode.net/pmplugins|?#pocketmine,#pmplugins).
+
+These are the basic structure of your plugin. Every plugin goes through these steps. In the next volume, we are going to study three fundamental components of a plugin, namely commands, event handlers and scheduled tasks. 
+
+[Next (Volume 2)](Vol2)
