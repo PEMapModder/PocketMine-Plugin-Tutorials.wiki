@@ -1,5 +1,6 @@
 Volume 2
 ===
+> This is a place for public contribution. Everyone can edit this wiki, but please keep in mind while editing that the wiki should be purely informative and neutral.
 
 Introduction
 ===
@@ -104,6 +105,7 @@ Before doing anything else, again, look at this code and copy it into your main 
       $sender->sendMessage("Hi!");
       return true;
     }
+    return false;
   }
 ```
 
@@ -132,12 +134,99 @@ function f($x){
 * On the first line, `function` means you are _defining a function_.
 * The next word, `f`, is the _function name_.
 * The things inside the parentheses `()` are known as _parameters_ or _arguments_. `$x` is an example of a _parameter_. All parameters must start with `$`, followed by a _parameter name_. The rules for a parameter name is same as that of a class name (`A-Z` `a-z` `0-9` `_`), except that the convention for variables is to start with a lowercase word (like `thisIsName` instead of `ThisIsName`). `$x` represents the value passed in. For example, if someone uses `f(12)`, `$x` will represent the `12`.
+* If there is more than one parameter, separate them with commas `,`.
 * The content between the `{` and the `}` is called the _function body_. When someone uses the function, the code inside the _function body_ is run.
+
+The two spaces before `return` is just for visual effect. Unless the spaces are in quotes `""`, PHP only cares whether the spaces separate two alphabetical/number/underscore characters (e.g. the spaces in `public function onCommand` are important, but other spaces are ignored, and how many spaces between `public` and `function` is not important)
 
 In this function, the _function body_ is `return 3 * $x + 2;`. `return` means that the expression between `return ` and `;` will be set as the function's _result_, a.k.a. _function return value_ in PHP. In this case, the function's return value is `3 * $x + 2`. If `$x` represents `12`, the function's return value will become `3 * 12 + 2`, and hence the return value is 38.
 
 The `return` line is known as the _return statement_. As you can guess, there are other types of _statements_ apart from a _return statement_.
 
-Actually, a function body can contain a theoretically infinite number of statements. Each statement is _delimited_ (i.e. marked as ended) by a semicolon `;`.
+Actually, a function body can contain a theoretically infinite number of statements. Each statement is _delimited_ (i.e. marked as ended) by a semicolon `;`. Basically, a statement executes an operation. For a _return statement_, it sets the function's return value to something and stops the function from executing (i.e. the code **after** the return statement will **not** be executed).
+
+When a function executes, it executes the statements from the first one to the last one. This seems obvious, right? But it is **very important**. It is just like remembering the obvious rule `x = 1 * x` in mathematics helps people solve `x + x = 1 * x + 1 * x =  (1 + 1) * x = 2 * x`. It is the basic principle of many tricks in programming.
+
+There is one special thing about parameters to note. I mentioned that there can be as many parameters as possible. I also mentioned that a parameter can have any names. Say, if you define a function `function pyth($a, $b){ something here; }`, and someone calls `pyth(3, 4)`, how would you know which, between `3` and `4`, is `$a`, and which is `$b`? The answer is, the order. If the first parameter defined is `$a` and the first parameter given is `3`, `3` will become `$a`.
+
+### More about variables
+Actually, a _parameter_ (e.g. `$x` in the above example) is a special kind of _variables_. A variable is something like `$varName`, where `$` identifies that it is a variable and `varName` is the name for your variable.
+
+A variable can actually represent/hold/store many things (or basically _anything that is a thing_ :stuck_out_tongue_winking_eye:). In the above example, `$x` is expected to store an `int` (integer) like 12. Here, `int` is the _type_ of the value `12`. There are several common _types_:
+* `string` (a sequence of characters, also commonly known as a "text")
+* `int` (an integer number, positive or negative)
+* `float`/`double` (a floating point number, i.e. a decimal number (e.g. `3.14`) or a very big number that is represented exponentially (e.g. `3e+11`)
+* `boolean` (`true` or `false`)
+* `array` (a list of values, indexed using `int`s or `string`s)
+* `null` (this is a special type that means nothing, often returned by functions that have nothing to return)
+* `resource` (special system things like internet sockets, which you can simply ignore them because we rarely come across with them, much less to remember that it is a `resource`)
+* `object` (objects are similar to arrays, which can store a structure of values inside themselves; objects are often used to represent abstract things that cannot be represented by other types, like a `Player` who connects to a server, or a `Command` used by a player that is something more than a name)
+
+You don't need to understand all of the above. You just need to remember:
+* a string is a text
+* an int or float is a number
+* a boolean is true or false
+* an array is a group or structure of values (I will explain how to get the array values later)
+* an object is a structure of values (defining non-parameter objects are more advanced, so I will not explain so soon)
+* null means that the variable holds nothing, but the variable is still "defined" (this is as important as having a zero digit at the end of `10`, because if you don't define a variable as null, PHP will think something is missing and you will find errors under your bed)
+
+The _syntax_ (format) to define a command:
+
+```php
+$varName = expression;
+```
+
+Replace `expression` with an expression of the value you want to set to. For example, to express a string `abc` is `"abc"`. To express a boolean false is `false`. To express a null value is `null`. You can also express the value of a variable `$var1` as `$var1`. Therefore, this is how you define a variable called `$var2` that holds the same value as `$var1`:
+
+```php
+$var2 = $var1;
+```
+
+#### Small quiz
+> We have two variables, `$a` and `$b`. Write a few statements that swap the values between `$a` and `$b`.
+
+##### Solution:
+```php
+$c = $a;
+$a = $b;
+$b = $c;
+```
+
+#### Explanation:
+The difficult part in the question is that when you set the value of `$a` into the value of `$b`, the value of `$a` is overwritten and doing `$b = $a;` afterwards will just set `$b` to the new value of `$a`, which is just the value of `$b`.
+
+To solve this problem, we first store the value of `$a` in a new variable called `$c`, as is the first line. Then we can set `$a`'s value into `$b`. Now you can set the value of `$b` into the old value of `$a` using the stored value in `$c`.
+
+This is tricky. If you have any questions, don't hesitate to ask a human on the IRC channel in the link in Volume 1.
+
+#### Back to our command
+Let's look at the code for the command again:
+
+```php
+  public function onCommand(CommandSender $sender, Command $command, $label, array $args){
+    $commandName = $command->getName();
+    if($commandName === "greet"){
+      $sender->sendMessage("Hi!");
+      return true;
+    }
+    return false;
+  }
+```
+
+:open_mouth: :confused: Hmm, there is something new that we don't know. Obviously there are many new things inside the method body, but wait, did you notice something weird in the _function parameters_?
+
+Remember the correct syntax for parameters? It should be like `($sender, $command, $label, $args)`. So you would ask, what are those words before the parameter names, like `CommandSender`, `Command` and `array`?
+
+`array` is the hint. Remember what `array` is? It is a _type_ of variables/parameters. `array $args` means that `$args` must be an array when someone calls the `onCommand` function. If the person (it is PocketMine in this case) who calls the function doesn't give an array for the fourth parameter, red errors will pop out from your console.
+
+Therefore, the word before the parameter name is the type of the parameter (known as _type hint_ technically). However, currently, only `array` and `object` are allowed for type hints.
+
+So you would be wondering: `CommandSender` and `Command` are not types that are mentioned. I haven't even mentioned it anywhere. Where are they from?
+
+This refers back to our definition of objects. Every object is "an instance of a class". A class is like a sub-type. There are different types of variables, and some are objects. And there are different types of objects, and a _class_ is a type of object. (In the future, you will learn that variables that are "instance of a class" can be "instance of different _subclasses_") Classes are complicated. At the moment, you just need to know that a class classifies _objects_ into smaller types.
+
+And so, the type name of `$sender` is `CommandSender`? No, you have fallen into this trap. :smiling_imp: Remember the `use` statements? `use pocketmine\command\CommandSender;`. The use statements define aliases for _class names_. Therefore, the type name of `$sender` is `pocketmine\command\CommandSender`.
+
+The above explains the parameters. And in the next chapter, we are going to study the function body line by line, learning some of the secrets of the wondrous programming.
 
 > unfinished page
