@@ -91,7 +91,7 @@ The name of a class can be the combination of {`A-Z` `a-z` `0-9` `_`}, but it **
 | My first PM plugin | MyFirstPMPlugin |
 | Anti 3P | Anti3P |
 | 500 internal server error | _500InternalServerError or InternalServerError500 |
-```
+
 
 There is no strict rule about this, but if you name your class like `my_plugin`, people may not realize that it is a class. This confuses people when they are trying to help you.
 
