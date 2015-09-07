@@ -229,4 +229,62 @@ And so, the type name of `$sender` is `CommandSender`? No, you have fallen into 
 
 The above explains the parameters. And in the next chapter, we are going to study the function body line by line, learning some of the secrets of the wondrous programming.
 
+Investigating the gist of the API from source code
+===
+```php
+  public function onCommand(CommandSender $sender, Command $command, $label, array $args){
+    $commandName = $command->getName();
+    if($commandName === "greet"){
+      $sender->sendMessage("Hi!");
+      return true;
+    }
+    return false;
+  }
+```
+
+You should be able to guess what the first line is. It is a variable assignment statement. It defines the variable `$commandName`, and gives it the value `$command->getName()`. Now the question is, what is meant by `$command->getName()`?
+
+We have already mentioned that `$command`, in this function, is a `Command` object. Now, let's look at what we can do with a `Command` object. You can go to http://lgpe.co/psrc to see the PocketMine source.
+
+We know that `Command` stands for `pocketmine\command\Command`. (Because of the `use` statement in the beginning, remember?) Therefore, we are going to look at the source code for [pocketmine/command/Command.php](https://github.com/PocketMine/PocketMine-MP/blob/master/src/pocketmine/command/Command.php).
+
+The source file contains a lot of code that you don't understand. Actually, anything that has a `private` tag (_modifier_) is not part of the API, and you can simply ignore them. :smirk: PocketMine offers most of the API in functions. Therefore, you can search the word `public function` from the source code using the search button **in your browser** (not the seasrch bar at the top of the page! You aren't searching the whole PocketMine source!).
+
+> If you are using Linux and you downloaded and extracted the source code, it is a good idea to run the command `grep "public function" < Command.php`.
+
+Now we get these lines extracted:
+
+```php
+public function __construct($name, $description = "", $usageMessage = null, array $aliases = []){
+public function getName(){
+public function getPermission(){
+public function setPermission($permission){
+public function testPermission(CommandSender $target){
+public function testPermissionSilent(CommandSender $target){
+public function getLabel(){
+public function setLabel($name){
+public function register(CommandMap $commandMap){
+public function unregister(CommandMap $commandMap){
+public function isRegistered(){
+public function getAliases(){
+public function getPermissionMessage(){
+public function getDescription(){
+public function getUsage(){
+public function setAliases(array $aliases){
+public function setDescription($description){
+public function setPermissionMessage($permissionMessage){
+public function setUsage($usage){
+public function __toString(){
+```
+
+A note is that functions starting with `__`, like `__construct` and `__toString`, are special functions in PHP (a.k.a. _magic functions_). You won't want to use them directly. We'll look more about them later.
+
+Now, guess what? Everything you see here are expected to be used by you! Though, some functions like `register` and `unregister` actually aren't what they sound to mean.
+
+Functions starting with `get` are usually for getting a value about the object. As you can guess, `getName()` returns the `name` of the command, which is actually the name of the command _(not the plugin!)_ you typed in `plugin.yml`.
+
+If you want to use a function upon an object, as you already saw, it is `$object->functionName($parameters)`. So, we have `$command->getName()`, which returns the command name. We store the value in a variable called `$commandName`.
+
+Actually, if you find reading source code annoying, you can use the [Doxygen-generated PocketMine docs](http://jenkins.pocketmine.net/job/PocketMine-MP-doc/doxygen/annotated.html). However, it has a disadvantage - you can't conveniently see the code in it. Hence, you may be unable to identify the functionality of a function directly. When you get more advanced, you get to understand what the code inside does. When that time comes, you are able to understand why PocketMine is doing that, hence how and when to use that.
+
 > unfinished page
