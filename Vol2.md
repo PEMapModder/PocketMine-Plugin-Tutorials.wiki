@@ -35,7 +35,7 @@ main: yourname\myplugin\MyPlugin
 commands:
 ```
 
-To add a command, write down its name `greet`, description (as shown in /help) `Send back a message` and usage message `/greet<usage here>`:
+To add a command, write down its name `greet`, description (as shown in /help) `Send back a message` and usage message `/greet <usage here>`:
 
 ```yaml
 name: MyPlugin
