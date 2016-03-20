@@ -65,8 +65,18 @@ What is so different between adding a row and adding a column? The difference is
 
 You can think each table as a building (an inverted one). The highest row (the row in bold font that _defines_ what the data below are about) is the ground. Each row is a floor. It is easy ~~(fine, I know it isn't easy because you need to transport the building materials up; but we all play Minecraft, and it is easy in the game. Happy? :relaxed:)~~ to add a floor at the top, but it is (comparatively) much harder to add a room in the floor plan, because you need to do that for every building; and to add a floor, you just need to add a few rooms ~~(don't talk to me about floating islands in Minecraft!)~~.
 
-But why must we consider the highest row as the ground? Why not the leftmost column? _Because this is the definition of a table. This is inarguable, and you'd better accept that fact_. ~~(If you insist to argue, just think about why bar charts are usually vertical)~~
+But why must we consider the highest row as the ground? Why not the leftmost column? _Because this is the definition of a table._ This is inarguable, and you'd better accept that fact. ~~(If you insist to argue, just think about why bar charts are usually vertical)~~ ~~(You see more horizontal bar charts than vertical ones? Blame the people who pretend to be eco-friendly)~~
 
 #### Cells
 Each cell in a row contains one _datum_. :fearful: Don't be scared; datum is just the singular noun of _data_. :relieved: 
+
+In order to make MySQL load data faster, MySQL wants you to define what data you would be storing in each cell. Of course, all cells in a column are about the same thing (but for different rows), so they should have the same data type. Is it a date? Is it a number? Or is it a printable text? Or a binary blob of data?
+
+I'm not going to waste my own time explaining data types to detail, since we already have [an existing excellent manual that explains about MySQL data types](http://dev.mysql.com/doc/refman/5.7/en/data-types.html). Just use it for reference whenever you need it. Here is a list of my most frequently used data types, with descending order:
+* `INT` (for storing numbers)
+* `VARCHAR` (for almost every text, such as player name, player IP, etc.)
+* `TINYINT` (for storing very small data flags that are usually a 2-digit integer or `-1`)
+* `TIMESTAMP` (for storing dates, obviously)
+* `BIGINT` (for storing dates, when I don't want to use `TIMESTAMP` for various reasons)
+* `BINARY` (for storing password hash) (note that `BINARY` isn't as easy to use as you expected, so you may want to use `VARCHAR`/`CHAR` instead after running [`bin2hex`](https://php.net/bin2hex).
 
