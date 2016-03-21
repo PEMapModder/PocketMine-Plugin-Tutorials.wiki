@@ -83,3 +83,34 @@ I'm not going to waste my own time explaining data types to detail, since we alr
 Why is there no array type? It is because a datum is a datum, and it is singular. :expressionless: You can of course use a `VARCHAR`, then implode an array into a string with a delimiter like `,` before storing into database. If you simply need to store a group of data and take the whole chunk of data out later on, this is OK. But what if you want to manipulate the data directly on the database (through SQL)? There are a few cases when you want to. I'm listing a few examples I experienced:
 * IP address history. Initially I stored IP address with a `,` as delimiter. Soon I realized that it is not very good; when I try to find out things like how many IP addresses have been used by the player, who is using the same IP, etc., things are getting troublesome.
 * Friend list. I saved the list of friends of a user `PEMapModder` in a string like this: `shogchips,sekjun9878`. Then what happens when PEMapModder wants to remove shogchips as friend? It is easy to delete shoghicps from PEMapModder's friend list, but we need to delete PEMapModder from shogchips's friend list at the same time. How could we do this? This is possible to solve through the MySQL `SUBSTRING()` function, but what if I need to delete all friends? Or another case is, what if I want to delete the 21st friend of each player onward (this indeed happened once at @LegionPE; luckily I didn't use strings at that time)? It would be a lot of trouble. If we download data one by one, manipulate them with PHP code and upload them one by one, it would create excessive lag on the server (suppose this frequently happens).
+
+So how can we solve these problems? We create another table.
+
+Compare these two tables:
+
+`users`:
+| Username | Coins | IP history |
+| :---: | :---: | :---: |
+| `PEMapModder` | 10 | `1.2.3.4,2.3.4.5,3.4.5.6` |
+| `shogchips` | 5 | `127.0.0.1,192.168.0.5` |
+
+Versus
+
+`users`:
+| Username | Coins |
+| :---: | :---: |
+| `PEMapModder` | 10 |
+| `shogchips` | 5 |
+
+`iphistory`:
+| Username | IP |
+| :---: | :---: |
+| `PEMapModder` | `1.2.3.4` |
+| `PEMapModder` | `2.3.4.5` |
+| `PEMapModder` | `3.4.5.6` |
+| `shogchips` | `127.0.0.1` |
+| `shogchips` | `192.168.0.5` |
+
+In the second table, an individual row holds one IP address rather than one user, so it is more convenient to get a value. The question is, wouldn't this make it difficult to download the data? When we talk about subqueries later, you would realize that it is still simply possible.
+
+## What is special about MySQL in plugins?
