@@ -114,3 +114,42 @@ Versus
 In the second table, an individual row holds one IP address rather than one user, so it is more convenient to get a value. The question is, wouldn't this make it difficult to download the data? When we talk about subqueries later, you would realize that it is still simply possible.
 
 ## What is special about MySQL in plugins?
+MySQL is a server. This means that you need to connect through the Internet to use it. This is an advantage, but this is also a disadvantage. If the database server is currently busy, network congested, or other common inevitable things happened, a query would take a long time to complete. But wait, you want a result. How can PHP continue processing your code if it doesn't have a result for you? So, the program (more precisely, the thread you are running in) suspends. Before MySQL server returns a result and you received it, you will be stuck at the line of code that you send a query.
+
+Therefore, a high-quality plugin should use threads to handle MySQL queries, which is the main point of this wiki.
+
+## What is threading?
+Let's use an analogy in a restaurant. We have a waitress called Alice. We have a chef called Bob. And we have two customers called Cindy and David.
+
+The whole thing happens like this:
+
+1. Cindy enters the restaurant.
+1. Cindy orders a toast.
+1. Alice is in charge of the order.
+1. Alice tells Bob to prepare a toast.
+1. David walks in.
+1. Cindy is an inexperienced waitress, but she's the only waitress in the restaurant.
+1. Cindy doesn't serve David, because she was serving Alice, and she was doing nothing but waiting for Bob to get the toast ready.
+1. David gets angry because he is ignored.
+1. Cindy gets angry because she is ignored as well; Alice is waiting for Bob and ignores Cindy and David.
+
+The analogy goes like this:
+
+| Analogy | Fact |
+| :-----: | :--: |
+| Alice | PocketMine Server (especially the plugin using MySQL) |
+| Bob | MySQL dataase server |
+| Cindy | Player who does something that triggers the plugin into making a database query |
+| David | Other players (actually including Cindy) |
+| A toast | A request that triggers a MySQL query |
+| Gets angry | Sees a laggy server; server TPS drops because the plugin is _blocking_ the thread |
+| Alice's attention | main thread |
+
+Now, what if Alice does not put all her attention on Bob? That is, what if Alice tells Bob to prepare a toast, continues serving Cindy and David, and checks if Bob has the toast ready every several seconds?
+
+| Analogy | Fact |
+| :-----: | :--: |
+| Puts attention away from Bob | Starts a thread that is in charge of the query |
+| Serving Cindy and David | Server does not get blocked by MySQL queries; continues to run smoothly |
+| Checks if the toast is ready | Server communicates with the thread to see if it has finished |
+
