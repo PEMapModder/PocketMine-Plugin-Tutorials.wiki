@@ -4,7 +4,7 @@ Using MySQL in Plugins
 > There are a lot of boring things in this article, so I ~~crossed them out~~, so if you are in a hurry or if you feel bored reading them, skip them. But you are encouraged to try to read them.
 
 ## Introduction: What is MySQL?
-~~MySQL is a popular open-source database server that implements SQL (Structured Query Language)~~. Let's skip the boring definition. It serious doesn't matter.
+~~MySQL is a popular open-source database server that implements SQL (Structured Query Language)~~. Let's skip the boring definition. It seriously doesn't matter.
 
 What matters is:
 
@@ -15,7 +15,7 @@ What matters is:
     * defines data. Don't get confused :confused:. Defining data means you define the data _structure_. Basically, it tells the server what data you are going to put in the database. You will understand more about the structure in the [next section about tables](#mysql-tables).
     * manipulates data. This means, you process the _actual data_. You store data into the database. You ask the database for data. You delete data from the database.
   * Therefore, the most important part of using MySQL in PocketMine plugins is the `query` part.
-4. MySQL is a **structured** language. How do you structure things? You order them. You classify them by type. You put similar things together. In short, you put them in **tables**.
+4. MySQL is **structured**. How do you structure things? You order them. You classify them by type. You put similar things together. In short, you put them in **tables**.
 
 ### MySQL tables
 There are two types of things that we store in a MySQL database ~~(probably more, but I only know of two)~~:
