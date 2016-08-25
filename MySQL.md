@@ -10,7 +10,7 @@ What matters is:
 
 1. MySQL is a **server**. It is of course based on files (all databases in this world eventually store things in files, unless they don't run on normal operating systems), but we don't need to know about the details about the files. We just need to know about the server part - **MySQL is a _server_, which means that you have to connect to it through networking.** ~~Even if the MySQL server is hosted on the same machine, you still connect to it using localhost, which is still a kind of network socket, although no external networking is involved.~~
 2. MySQL is a **database**, which means that MySQL stores data. (Sounds like rubbish, but you must remember this) (And it is often abused as a communicator rather than a database; but fine, abuse it as you want) (And yes, I abuse it too, and there isn't really anything wrong that it is abused) (I know, just ignore my obsession here :dizzy_face:)
-3. MySQL is a **language**. SQL means Structured Query Language.
+3. MySQL uses SQL. SQL is a **language**. SQL means Structured Query Language.
   * SQL is a language that:
     * defines data. Don't get confused :confused:. Defining data means you define the data _structure_. Basically, it tells the server what data you are going to put in the database. You will understand more about the structure in the [next section about tables](#mysql-tables).
     * manipulates data. This means, you process the _actual data_. You store data into the database. You ask the database for data. You delete data from the database.
