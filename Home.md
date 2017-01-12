@@ -52,7 +52,7 @@ The basic information of the plugin, including the plugin name, version and auth
 name: MyPlugin
 version: 1.0.0
 author: YourName
-api: 1.12.0
+api: 2.1.0
 main: yourname\myplugin\MyPlugin
 ```
 
