@@ -285,6 +285,6 @@ Functions starting with `get` are usually for getting a value about the object. 
 
 If you want to use a function upon an object, as you already saw, it is `$object->functionName($parameters)`. So, we have `$command->getName()`, which returns the command name. We store the value in a variable called `$commandName`.
 
-Actually, if you find reading source code annoying, you can use the [Doxygen-generated PocketMine docs](http://jenkins.pocketmine.net/job/PocketMine-MP-doc/doxygen/annotated.html). However, it has a disadvantage - you can't conveniently see the code in it. Hence, you may be unable to identify the functionality of a function directly. When you get more advanced, you get to understand what the code inside does. When that time comes, you are able to understand why PocketMine is doing that, hence how and when to use that.
+Actually, if you find reading source code annoying, you can use the [Doxygen-generated PocketMine docs](https://jenkins.pmmp.io/job/PocketMine-MP-doc/doxygen/annotated.html). However, it has a disadvantage - you can't conveniently see the code in it. Hence, you may be unable to identify the functionality of a function directly. When you get more advanced, you get to understand what the code inside does. When that time comes, you are able to understand why PocketMine is doing that, hence how and when to use that.
 
 > unfinished page
