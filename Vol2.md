@@ -99,7 +99,7 @@ We handle commands in a `function` in your main class called `onCommand`.
 Before doing anything else, again, look at this code and copy it into your main class's _class body_, i.e. between the `class ... PluginBase{` line and the `}` line.
 
 ```php
-  public function onCommand(CommandSender $sender, Command $command, $label, array $args){
+  public function onCommand(CommandSender $sender, Command $command, $label, array $args) : bool{
     $commandName = $command->getName();
     if($commandName === "greet"){
       $sender->sendMessage("Hi!");
@@ -203,7 +203,7 @@ This is tricky. If you have any questions, don't hesitate to ask a human on the 
 Let's look at the code for the command again:
 
 ```php
-  public function onCommand(CommandSender $sender, Command $command, $label, array $args){
+  public function onCommand(CommandSender $sender, Command $command, $label, array $args) : bool{
     $commandName = $command->getName();
     if($commandName === "greet"){
       $sender->sendMessage("Hi!");
@@ -232,7 +232,7 @@ The above explains the parameters. And in the next chapter, we are going to stud
 Investigating the gist of the API from source code
 ===
 ```php
-  public function onCommand(CommandSender $sender, Command $command, $label, array $args){
+  public function onCommand(CommandSender $sender, Command $command, $label, array $args) : bool{
     $commandName = $command->getName();
     if($commandName === "greet"){
       $sender->sendMessage("Hi!");
