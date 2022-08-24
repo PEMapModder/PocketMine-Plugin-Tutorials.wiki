@@ -138,7 +138,7 @@ The analogy goes like this:
 | Analogy | Fact |
 | :-----: | :--: |
 | Alice | PocketMine Server (especially the plugin using MySQL) |
-| Bob | MySQL dataase server |
+| Bob | MySQL database server |
 | Cindy | Player who does something that triggers the plugin into making a database query |
 | David | Other players (actually including Cindy) |
 | A toast | A request that triggers a MySQL query |
